@@ -40,7 +40,7 @@ function renderRelease() {
   const links = Object.entries(rel.links).filter(([, u]) => u)
     .map(([k, u]) => `<a ${ext(u)}>${NAMES[k] || esc(k)}</a>`).join('');
   $('#release').innerHTML = `
-    <div class="cover">${rel.cover ? `<img src="${esc(rel.cover)}" alt="Arte de ${esc(rel.title)}">` : '<img class="ph" src="img/isologo.png" alt="">'}</div>
+    <div class="cover">${rel.cover ? `<img src="${esc(rel.cover)}" alt="Arte de ${esc(rel.title)}">` : '<img class="ph" src="img/isologo-rojo.png" alt="">'}</div>
     <div>
       <div class="meta">${esc(rel.catalog)} · ${esc(rel.date)}</div>
       <h3>${esc(rel.title)}</h3>
