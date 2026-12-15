@@ -161,3 +161,6 @@ renderAbout();
 renderContact();
 hookForm('demoForm', 'demoOk', forms.demoEndpoint, '¡Gracias! Recibimos tu demo.');
 hookForm('newsForm', 'newsOk', forms.newsletterEndpoint, 'Listo, ya estás suscripto.');
+
+// Con "reducir movimiento" activado, el video de portada queda quieto en el primer cuadro.
+if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelector('.hero-video')?.pause();

@@ -21,9 +21,12 @@ h2{font-size:clamp(40px,7vw,88px)}
 
 
 /* Banner principal */
-.hero{min-height:calc(100svh - 84px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:80px 20px 40px;position:relative}
-.hero-logo{width:min(620px,84vw);height:auto;filter:drop-shadow(0 0 40px rgba(255,255,255,.15))}
-.tag{color:var(--mut);font-weight:600;margin:22px 0 40px}
+.hero{position:relative;min-height:calc(100svh - 78px);overflow:hidden;display:flex;align-items:flex-end;background:#050505}
+.hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero-shade{position:absolute;inset:0;background:linear-gradient(to top,rgba(5,5,5,.9) 0,rgba(5,5,5,.2) 45%,rgba(5,5,5,.35) 100%)}
+.hero-corner{position:relative;padding:0 max(20px,calc(50% - 600px)) 32px;width:100%}
+.hero-logo{width:clamp(150px,18vw,240px);height:auto;display:block}
+.tag{color:#d2d0c9;font-weight:600;font-size:14px;margin:10px 0 0}
 .big-nav{position:sticky;top:0;z-index:20;display:grid;grid-template-columns:auto repeat(4,minmax(0,1fr));gap:10px;align-items:center;padding:10px max(20px,calc(50% - 600px));background:rgba(5,5,5,.86);backdrop-filter:blur(10px);border-block:1px solid var(--line)}
 .big-nav a{display:grid;place-items:center;min-height:56px;border:1px solid var(--ink);text-decoration:none;font:italic 900 clamp(15px,2vw,24px) Archivo,sans-serif;font-stretch:125%;text-transform:uppercase;transition:background .2s,color .2s}
 .big-nav a:hover,.big-nav a.on{background:var(--ink);color:#050505}
