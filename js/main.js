@@ -85,7 +85,7 @@ function navigation() {
     scrollTo({ top: a.dataset.go === 'inicio' ? 0 : y, behavior: smooth ? 'smooth' : 'auto' });
     try { history.replaceState(null, '', '#' + a.dataset.go); } catch {}
   });
-  const btns = [...document.querySelectorAll('#mainNav a[data-go]:not(.nav-logo)')];
+  const btns = [...document.querySelectorAll('#mainNav .nav-links a')];
   const map = { play: 'play', supports: 'play', shop: 'shop', about: 'about', sponsors: 'about', contact: 'contact' };
   const spy = new IntersectionObserver((entries) => {
     entries.forEach((en) => {
