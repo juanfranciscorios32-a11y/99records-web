@@ -3,7 +3,9 @@ import { background, platforms, releaseOfMonth as rel, supports, sponsors, shop,
 const $ = (sel) => document.querySelector(sel);
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const NAMES = { youtube: 'YouTube', spotify: 'Spotify', beatport: 'Beatport', applemusic: 'Apple Music', instagram: 'Instagram', tiktok: 'TikTok', bandcamp: 'Bandcamp' };
-const ext = (url) => `href="${esc(url || '#')}"${url ? ' target="_blank" rel="noopener"' : ''}`;
+// Solo deja pasar links http(s) o rutas propias: bloquea javascript:, data:, etc. aunque alguien los cargue en data.js.
+const safeUrl = (url) => (/^(https?:\/\/|\/|#|[\w.-]+\/)/i.test(String(url || '')) ? url : '');
+const ext = (url) => { const u = safeUrl(url); return `href="${esc(u || '#')}"${u ? ' target="_blank" rel="noopener noreferrer"' : ''}`; };
 
 // Dibujos de línea para productos sin foto.
 const ICONS = {
@@ -46,7 +48,7 @@ function renderRelease() {
       <h3>${esc(rel.title)}</h3>
       <p class="by">${esc(rel.artist)}</p>
       ${rel.description ? `<p class="desc">${esc(rel.description)}</p>` : ''}
-      ${rel.spotifyEmbed ? `<iframe src="${esc(rel.spotifyEmbed)}" loading="lazy" allow="encrypted-media" title="Escuchar ${esc(rel.title)}"></iframe>` : ''}
+      ${rel.spotifyEmbed ? `<iframe src="${esc(safeUrl(rel.spotifyEmbed))}" loading="lazy" allow="encrypted-media" title="Escuchar ${esc(rel.title)}"></iframe>` : ''}
       <div class="pills">${links || '<span>Links disponibles el día del lanzamiento</span>'}</div>
     </div>`;
 }
@@ -54,7 +56,7 @@ function renderRelease() {
 function renderSupports() {
   $('#vids').innerHTML = supports.map((v) => {
     let media = '<div class="play" aria-hidden="true"></div>';
-    if (v.youtube) media = `<iframe src="https://www.youtube-nocookie.com/embed/${esc(v.youtube)}" title="${esc(v.artist)} tocando ${esc(v.track)}" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
+    if (/^[\w-]{6,20}$/.test(v.youtube || '')) media = `<iframe src="https://www.youtube-nocookie.com/embed/${esc(v.youtube)}" title="${esc(v.artist)} tocando ${esc(v.track)}" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
     else if (v.video) media = `<video src="${esc(v.video)}" controls preload="metadata" playsinline></video>`;
     else if (v.link) media = `<a class="play" ${ext(v.link)} aria-label="Ver video"></a>`;
     return `
