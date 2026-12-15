@@ -1,43 +1,66 @@
-// Contenido del sitio. Para sumar un lanzamiento, artista o red, se edita solo este archivo.
-// Los valores marcados como provisorios se reemplazan cuando el sello los confirme.
+// Todo el contenido del sitio se edita en este archivo.
+// Los valores vacíos ('') se completan cuando el sello los confirme: lo que está vacío no se muestra.
 
-export const releases = [
-  {
-    title: 'Primer lanzamiento',       // provisorio
-    artist: 'Adelina Sofía',
-    catalog: '99R001',
-    date: 'Fecha a confirmar',
-    cover: '',                         // ej: 'img/99R001.jpg'
-    featured: true,
-    links: { spotify: '', beatport: '', bandcamp: '' },
-  },
-  { title: 'Próximo release', artist: 'Artista a confirmar', catalog: '99R002', date: '—', links: {} },
-  { title: 'Próximo release', artist: 'Artista a confirmar', catalog: '99R003', date: '—', links: {} },
+// Fondo continuo: si cargás un video (ej. 'img/fondo.mp4', grabado en un show), se reproduce detrás de todo el sitio.
+export const background = {
+  video: '',
+  word: '99 RECORDS',
+};
+
+// Barra de plataformas del sello (debajo del banner principal).
+export const platforms = {
+  youtube: '',
+  spotify: '',
+  beatport: '',
+  applemusic: '',
+  instagram: '',
+  tiktok: '',
+};
+
+// Lanzamiento del mes. Para cambiarlo, se reemplazan estos datos.
+export const releaseOfMonth = {
+  title: 'Primer lanzamiento',
+  artist: 'Adelina Sofía',
+  catalog: '99R001',
+  date: 'Próximamente',
+  description: 'El primer release de 99 Records, con dirección creativa de Adelina Sofía.',
+  cover: '',            // ej: 'img/releases/99R001.jpg'
+  spotifyEmbed: '',     // ej: 'https://open.spotify.com/embed/track/XXXX'
+  links: { spotify: '', beatport: '', applemusic: '', bandcamp: '', youtube: '' },
+};
+
+// Shop: cada producto va atado a un lanzamiento (drop).
+// type: 'remera' | 'anillo' | 'collar' | 'accesorio'  (define el dibujo si no hay foto)
+// buyUrl: link al checkout (Tiendanube, Shopify, Mercado Pago, etc.). Vacío = "Próximamente".
+export const shop = [
+  { name: 'Remera 99R001', drop: 'Drop 99R001', type: 'remera', price: '', photo: '', buyUrl: '' },
+  { name: 'Anillo Halo', drop: 'Drop 99R001', type: 'anillo', price: '', photo: '', buyUrl: '' },
+  { name: 'Collar Cruz', drop: 'Drop 99R001', type: 'collar', price: '', photo: '', buyUrl: '' },
+  { name: 'Bandana Rave', drop: 'Drop 99R001', type: 'accesorio', price: '', photo: '', buyUrl: '' },
 ];
 
-export const artists = [
-  { name: 'Adelina Sofía', bio: 'DJ y productora · Founder', photo: '', links: {} },
-  // Lugares libres para próximos fichajes
-  null,
-  null,
+// Items de la sección About.
+export const aboutItems = [
+  { title: 'Sin etiquetas', text: 'Indie Dance, House, Techno, Minimal y Electro. Elegimos por groove, carácter y originalidad.' },
+  { title: 'A&R a mano', text: 'Curaduría de Adelina Sofía y acompañamiento artístico en cada lanzamiento.' },
+  { title: 'Mastering propio', text: 'Cada release pasa por nuestro estudio con estándares profesionales.' },
+  { title: 'Más que música', text: 'Drops de ropa y accesorios por lanzamiento, showcases y, más adelante, ediciones físicas.' },
 ];
 
 export const team = [
-  { name: 'Adelina Sofía Locicero', role: 'Founder y Creative Director, A&R' },
+  { name: 'Adelina Sofía Locicero', role: 'Founder & Creative Director · A&R' },
   { name: 'Juan Francisco Ríos', role: 'Label Manager' },
-  { name: 'Santiago', role: 'Mastering' },
+  { name: 'Santiago', role: 'Head of Audio & Mastering' },
 ];
 
-export const social = {
-  instagram: '',
-  spotify: '',
-  soundcloud: '',
-  bandcamp: '',
-  beatport: '',
+// Mails del dominio 99records.art (se completan cuando estén creados).
+export const emails = {
+  info: '',   // ej: 'info@99records.art'
+  demos: '',  // ej: 'demos@99records.art'
 };
 
-// Destinos de los formularios (se completan en la etapa 4 con el dominio y el mail).
+// Destinos de los formularios (servicio de formularios y de newsletter).
 export const forms = {
-  demoEndpoint: '',       // ej: URL de Formspree o similar que reenvía a demos@...
-  newsletterEndpoint: '', // ej: URL de Brevo/Mailchimp
+  demoEndpoint: '',
+  newsletterEndpoint: '',
 };
