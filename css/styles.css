@@ -69,3 +69,12 @@ footer img{height:34px;width:auto}
 .btn.o{border-color:#555}
 .news{background:#ecebe6}.news .btn{color:#fff}
 @media(max-width:760px){.iso{opacity:.28;right:-20%}}
+/* Portada con video: título chico en la esquina inferior izquierda */
+.hero{min-height:calc(100vh - 90px);background:#000}
+.bgv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 35%;pointer-events:none}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.75),rgba(0,0,0,0) 45%);pointer-events:none}
+.hero .w{max-width:none;margin:0;padding:0 28px;z-index:2}
+.hero h1{font-size:clamp(22px,2.6vw,34px);max-width:22ch}
+.hero p{font-size:15px;max-width:40ch;margin:10px 0 18px;color:#d8d6cf}
+.hero .btn{min-height:40px;padding:0 18px;font-size:14px}
+@media(max-width:760px){.hero .w{padding:0 20px}}
