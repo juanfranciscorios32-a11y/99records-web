@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="img/favicon.png">
+<title>99 Records</title>
+<meta name="claude:search" content="Primer borrador de la web de un sello independiente de música electrónica. Muestra la estructura del sitio: inicio, lanzamientos, artistas, sobre el sello, envío de demos, newsletter y contacto. Estética oscura de club con tipografía grande.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<div class="draft">Borrador: logo y textos del sello reales. Lanzamientos, fotos y links siguen provisorios.</div>
+<header><div class="w">
+<a class="logo" href="#inicio"><img src="img/logo-99records.png" alt="99 Records" width="110" height="45"></a>
+<nav><a href="#lanzamientos">Lanzamientos</a><a href="#artistas">Artistas</a><a href="#sello">El sello</a><a href="#demos">Demos</a><a href="#contacto">Contacto</a></nav>
+</div></header>
+
+<div class="hero" id="inicio"><img class="iso" src="img/isologo.png" alt="" aria-hidden="true">
+<div class="w">
+<h1>Groove, carácter y originalidad</h1>
+<p>Sello independiente de música electrónica fundado en Argentina por Adelina Sofía Locicero. Indie Dance, House, Techno, Minimal y Electro, sin etiquetas.</p>
+<a class="btn" href="#lanzamientos">Escuchar lanzamientos</a><a class="btn o" href="#demos">Enviar demo</a>
+</div></div>
+
+<section id="lanzamientos"><div class="w">
+<div class="head"><h2>Lanzamientos</h2><p>Cada release con su arte, fecha, número de catálogo y links a Spotify, Beatport y Bandcamp.</p></div>
+<div class="grid rel" id="rels"></div>
+</div></section>
+
+<section id="artistas"><div class="w">
+<div class="head"><h2>Artistas</h2><p>Roster del sello. Cada ficha lleva foto, bio corta y links a sus perfiles.</p></div>
+<div class="grid" id="roster"></div>
+</div></section>
+
+<section id="sello"><div class="w about">
+<div><h2>El sello</h2>
+<p>99 Records parte de una idea: la música no tiene por qué quedar limitada por géneros ni tendencias comerciales. Elegimos por groove, carácter y originalidad, no por números de streaming ni por nacionalidad.</p><p>La curaduría la hace Adelina Sofía Locicero desde su trabajo como DJ y productora, en contacto directo con la pista. Un catálogo chico y cuidado, con intención e identidad en cada lanzamiento, que nace en Argentina mirando al mundo.</p></div>
+<ul class="team" id="team"></ul>
+</div></section>
+
+<section id="demos"><div class="w demo">
+<div><h2>Enviá tu demo</h2>
+<ol><li>Subí tus temas a un link privado (Google Drive, Dropbox o SoundCloud privado).</li>
+<li>Contanos quién sos y en qué estilo trabajás.</li>
+<li>Escuchamos todo. Si encaja con el sello, te escribimos.</li></ol></div>
+<form id="demoForm" novalidate>
+<label for="dn">Nombre artístico</label><input id="dn" required>
+<label for="de">Email</label><input id="de" type="email" required>
+<label for="dl">Link privado a los temas</label><input id="dl" type="url" required>
+<label for="dm">Mensaje (opcional)</label><textarea id="dm" rows="3"></textarea>
+<button class="btn" type="submit">Enviar demo</button>
+<div class="ok" id="demoOk" role="status"></div>
+</form>
+</div></section>
+
+<section class="news" id="newsletter"><div class="w">
+<h2>Newsletter</h2>
+<p>Lanzamientos y fechas del sello, una vez por mes.</p>
+<form id="newsForm" novalidate>
+<input id="ne" type="email" placeholder="tu@email.com" aria-label="Email" required>
+<button class="btn" type="submit">Suscribirme</button>
+<div class="ok" id="newsOk" role="status"></div>
+</form>
+</div></section>
+
+<footer id="contacto"><div class="w">
+<div><img src="img/logo-99records.png" alt="99 Records" width="90" height="37"><br><br>Argentina · contacto y demos: mails a definir con el dominio</div>
+<nav id="social"></nav>
+</div></footer>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
