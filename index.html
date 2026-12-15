@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>99 Records</title>
-<meta name="claude:search" content="Sitio de una sola página de un sello independiente de música electrónica argentino, con un fondo oscuro continuo que acompaña todo el scroll. Tiene un banner con el logo y botones Play, Shop, About y Contact, una barra de links a plataformas, el lanzamiento del mes, una tienda de ropa y accesorios para ravers por lanzamiento, la sección sobre el sello y un formulario de demos.">
+<meta name="claude:search" content="Sitio de una sola página de un sello independiente de música electrónica argentino, con un fondo oscuro continuo que acompaña todo el scroll. Tiene un banner con el logo, una barra fija con botones Play, Shop, About y Contact, una barra de links a plataformas, el lanzamiento del mes, videos de artistas tocando los tracks en vivo, una tienda de ropa y accesorios para ravers por lanzamiento, sponsors, la sección sobre el sello y un formulario de demos.">
 <meta name="description" content="99 Records: sello independiente de música electrónica fundado en Argentina por Adelina Sofía Locicero. Lanzamientos, shop para ravers y demos.">
 <meta property="og:title" content="99 Records">
 <meta property="og:description" content="Sello independiente de música electrónica desde Argentina.">
@@ -26,20 +26,16 @@
   <div class="bg-grain"></div>
 </div>
 
-<header class="top">
-  <a class="mini" href="#inicio"><img src="img/logo-99records.png" alt="99 Records" width="96" height="39"></a>
-  <nav aria-label="Principal"><a href="#play">Play</a><a href="#shop">Shop</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
-</header>
-
 <main>
 <section class="hero" id="inicio">
   <img class="hero-logo" src="img/logo-99records.png" alt="99 Records" width="640" height="263">
   <p class="tag">Sello independiente de música electrónica · Argentina</p>
-  <nav class="big-nav" aria-label="Secciones">
-    <a href="#play">Play</a><a href="#shop">Shop</a><a href="#about">About</a><a href="#contact">Contact</a>
-  </nav>
-  <a class="scroll-hint" href="#links" aria-label="Bajar">↓</a>
 </section>
+
+<nav class="big-nav" id="mainNav" aria-label="Secciones">
+  <a class="nav-logo" href="#inicio" data-go="inicio"><img src="img/logo-99records.png" alt="99 Records" width="78" height="32"></a>
+  <a href="#play" data-go="play">Play</a><a href="#shop" data-go="shop">Shop</a><a href="#about" data-go="about">About</a><a href="#contact" data-go="contact">Contact</a>
+</nav>
 
 <div class="links-bar" id="links"><div class="w" id="platforms"></div></div>
 
@@ -47,6 +43,17 @@
   <div class="w">
     <p class="eyebrow">Lanzamiento del mes</p>
     <article class="release" id="release"></article>
+  </div>
+</section>
+
+<section id="supports">
+  <div class="w">
+    <div class="head">
+      <h2>Artists support</h2>
+      <p>Artistas que tocan los tracks de 99 Records en vivo. Clubes, festivales y streams, filmados desde la cabina.</p>
+    </div>
+    <div class="vids" id="vids"></div>
+    <p class="note">Videos de muestra hasta cargar los primeros supports.</p>
   </div>
 </section>
 
@@ -73,6 +80,17 @@
       <ul class="team" id="team"></ul>
     </div>
     <div class="items" id="items"></div>
+  </div>
+</section>
+
+<section id="sponsors">
+  <div class="w">
+    <div class="head">
+      <h2>Support by</h2>
+      <p>Marcas y espacios que acompañan al sello.</p>
+    </div>
+    <div class="logos" id="logos"></div>
+    <p class="spons-cta">¿Querés sumar tu marca? <a href="#contact" data-go="contact">Escribinos</a>.</p>
   </div>
 </section>
 

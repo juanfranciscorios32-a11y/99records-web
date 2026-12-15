@@ -29,6 +29,23 @@ export const releaseOfMonth = {
   links: { spotify: '', beatport: '', applemusic: '', bandcamp: '', youtube: '' },
 };
 
+// Artists support: videos de artistas tocando tracks del sello en vivo.
+// youtube: ID del video (lo que va después de watch?v=), o video: archivo mp4 propio (ej. 'videos/support1.mp4').
+// link: opcional, para un video de Instagram o TikTok (se abre aparte).
+export const supports = [
+  { artist: 'Artista a confirmar', track: 'Track 99R001', event: 'Club / festival · Ciudad', youtube: '', video: '', link: '' },
+  { artist: 'Artista a confirmar', track: 'Track 99R001', event: 'Club / festival · Ciudad', youtube: '', video: '', link: '' },
+  { artist: 'Artista a confirmar', track: 'Track 99R001', event: 'Club / festival · Ciudad', youtube: '', video: '', link: '' },
+];
+
+// Support by: sponsors del sello. logo: archivo en img/sponsors/ (PNG con fondo transparente).
+export const sponsors = [
+  { name: 'Tu marca acá', logo: '', url: '' },
+  { name: 'Tu marca acá', logo: '', url: '' },
+  { name: 'Tu marca acá', logo: '', url: '' },
+  { name: 'Tu marca acá', logo: '', url: '' },
+];
+
 // Shop: cada producto va atado a un lanzamiento (drop).
 // type: 'remera' | 'anillo' | 'collar' | 'accesorio'  (define el dibujo si no hay foto)
 // buyUrl: link al checkout (Tiendanube, Shopify, Mercado Pago, etc.). Vacío = "Próximamente".

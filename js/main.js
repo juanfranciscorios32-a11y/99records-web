@@ -1,4 +1,4 @@
-import { background, platforms, releaseOfMonth as rel, shop, aboutItems, team, emails, forms } from './data.js';
+import { background, platforms, releaseOfMonth as rel, supports, sponsors, shop, aboutItems, team, emails, forms } from './data.js';
 
 const $ = (sel) => document.querySelector(sel);
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -22,11 +22,9 @@ function renderBackground() {
   }
   // Parallax suave del fondo según el scroll.
   const root = document.documentElement;
-  const top = $('.top');
   const onScroll = () => {
     const max = root.scrollHeight - innerHeight || 1;
     root.style.setProperty('--p', (scrollY / max).toFixed(4));
-    top.classList.toggle('show', scrollY > innerHeight * 0.8);
   };
   addEventListener('scroll', onScroll, { passive: true });
   onScroll();
@@ -51,6 +49,53 @@ function renderRelease() {
       ${rel.spotifyEmbed ? `<iframe src="${esc(rel.spotifyEmbed)}" loading="lazy" allow="encrypted-media" title="Escuchar ${esc(rel.title)}"></iframe>` : ''}
       <div class="pills">${links || '<span>Links disponibles el día del lanzamiento</span>'}</div>
     </div>`;
+}
+
+function renderSupports() {
+  $('#vids').innerHTML = supports.map((v) => {
+    let media = '<div class="play" aria-hidden="true"></div>';
+    if (v.youtube) media = `<iframe src="https://www.youtube-nocookie.com/embed/${esc(v.youtube)}" title="${esc(v.artist)} tocando ${esc(v.track)}" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
+    else if (v.video) media = `<video src="${esc(v.video)}" controls preload="metadata" playsinline></video>`;
+    else if (v.link) media = `<a class="play" ${ext(v.link)} aria-label="Ver video"></a>`;
+    return `
+    <article class="vid">
+      <div class="frame">${media}</div>
+      <div class="info"><h3>${esc(v.artist)}</h3><div class="trk">${esc(v.track)}</div><div class="ev">${esc(v.event)}</div></div>
+    </article>`;
+  }).join('');
+}
+
+function renderSponsors() {
+  $('#logos').innerHTML = sponsors.map((s) => {
+    const inner = s.logo ? `<img src="${esc(s.logo)}" alt="${esc(s.name)}" loading="lazy">` : esc(s.name);
+    return s.url ? `<a ${ext(s.url)}>${inner}</a>` : `<div>${inner}</div>`;
+  }).join('');
+}
+
+// Barra fija: cada botón lleva a su sección y se marca la sección visible.
+function navigation() {
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('[data-go]');
+    if (!a) return;
+    const el = document.getElementById(a.dataset.go);
+    if (!el) return;
+    e.preventDefault();
+    const smooth = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const y = el.getBoundingClientRect().top + scrollY - ($('#mainNav').offsetHeight - 1);
+    scrollTo({ top: a.dataset.go === 'inicio' ? 0 : y, behavior: smooth ? 'smooth' : 'auto' });
+    try { history.replaceState(null, '', '#' + a.dataset.go); } catch {}
+  });
+  const btns = [...document.querySelectorAll('#mainNav a[data-go]:not(.nav-logo)')];
+  const map = { play: 'play', supports: 'play', shop: 'shop', about: 'about', sponsors: 'about', contact: 'contact' };
+  const spy = new IntersectionObserver((entries) => {
+    entries.forEach((en) => {
+      if (!en.isIntersecting) return;
+      const key = map[en.target.id];
+      btns.forEach((b) => b.classList.toggle('on', b.dataset.go === key));
+    });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  ['inicio', 'play', 'supports', 'shop', 'about', 'sponsors', 'contact'].forEach((id) => { const el = document.getElementById(id); if (el) spy.observe(el); });
+  document.getElementById('inicio') && spy.observe(document.getElementById('inicio'));
 }
 
 function renderShop() {
@@ -108,7 +153,10 @@ function hookForm(formId, outId, endpoint, okMsg) {
 renderBackground();
 renderPlatforms();
 renderRelease();
+renderSupports();
 renderShop();
+renderSponsors();
+navigation();
 renderAbout();
 renderContact();
 hookForm('demoForm', 'demoOk', forms.demoEndpoint, '¡Gracias! Recibimos tu demo.');
