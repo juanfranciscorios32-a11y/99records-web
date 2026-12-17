@@ -9,8 +9,8 @@ export const background = {
 
 // Barra de plataformas del sello (debajo del banner principal).
 export const platforms = {
-  youtube: '',
-  spotify: '',
+  youtube: 'https://www.youtube.com/@live.99records',
+  spotify: 'https://open.spotify.com/user/315tbkk2zgyvapr6whik22q5dmf4',
   beatport: '',
   applemusic: '',
   instagram: '',
