@@ -13,7 +13,7 @@ export const platforms = {
   spotify: 'https://open.spotify.com/user/315tbkk2zgyvapr6whik22q5dmf4',
   beatport: '',
   applemusic: '',
-  instagram: '',
+  instagram: 'https://www.instagram.com/ninetynine.records/',
   tiktok: '',
 };
 
